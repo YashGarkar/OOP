@@ -4,99 +4,41 @@ using namespace std;
 class Book
 {
 private:
-int bookID;
 string title;
 string author;
+string ISBN;
 double price;
 public:
-// Default constructor with default values
-Book()
+// Function to record book information
+void recordBook()
 {
-bookID = 101;
-title = "C++ Programming";
-author = "Bjarne Stroustrup";
-price = 500.00;
+cout << "Enter Book Title: ";
+getline(cin, title);
+cout << "Enter Author Name: ";
+getline(cin, author);
+cout << "Enter ISBN: ";
+getline(cin, ISBN);
+cout << "Enter Price: ";
+cin >> price;
+cin.ignore();
 }
-// Parameterized constructor
-Book(int id, string t, string a, double p)
+// Function to display book information
+void displayBook()
 {
-bookID = id;
-title = t;
-author = a;
-price = p;
-}
-// Function to display book details
-void display()
-{
-cout << "Book ID: " << bookID << endl;
-cout << "Title: " << title << endl;
-cout << "Author: " << author << endl;
-cout << "Price: Rs. " << price << endl;
-cout << "------------------------" << endl;
+cout << "\n----- Book Information -----" << endl;
+cout << "Title : " << title << endl;
+cout << "Author : " << author << endl;
+cout << "ISBN : " << ISBN << endl;
+cout << "Price : " << price << endl;
 }
 };
 int main()
 {
-// First book created using default constructor
-Book book1;
-// Second book created using parameterized constructor
-Book book2(102, "Object Oriented Programming",
-"Robert Lafore", 650.00);
-cout << "First Book Details:" << endl;
-book1.display();
-cout << "Second Book Details:" << endl;
-book2.display();
+Book book;
+cout << "===== Digital Book Inventory System =====" << endl;
+book.recordBook();
+book.displayBook();
 return 0;
 }
 
-OUTPUT:
-#include <iostream>
-#include <string>
-using namespace std;
-class Book
-{
-private:
-int bookID;
-string title;
-string author;
-double price;
-public:
-// Default constructor with default values
-Book()
-{
-bookID = 101;
-title = "C++ Programming";
-author = "Bjarne Stroustrup";
-price = 500.00;
-}
-// Parameterized constructor
-Book(int id, string t, string a, double p)
-{
-bookID = id;
-title = t;
-author = a;
-price = p;
-}
-// Function to display book details
-void display()
-{
-cout << "Book ID: " << bookID << endl;
-cout << "Title: " << title << endl;
-cout << "Author: " << author << endl;
-cout << "Price: Rs. " << price << endl;
-cout << "------------------------" << endl;
-}
-};
-int main()
-{
-// First book created using default constructor
-Book book1;
-// Second book created using parameterized constructor
-Book book2(102, "Object Oriented Programming",
-"Robert Lafore", 650.00);
-cout << "First Book Details:" << endl;
-book1.display();
-cout << "Second Book Details:" << endl;
-book2.display();
-return 0;
-}
+OUPUT:
